@@ -18,7 +18,7 @@ Android app to keep your closet on your phone. The person takes a photo of a gar
 
 ### First version
 
-1. Take or pick the photo of a garment and remove its background on the phone.
+1. Upload a catalog photo of a garment (already cut out, white background). Background removal on the phone is added before phase 4.
 2. Optionally enhance the photo with AI.
 3. Save, edit, filter and delete garments.
 4. Combine garments and save outfits.
@@ -42,7 +42,7 @@ Android app to keep your closet on your phone. The person takes a photo of a gar
 | Screen | What it does |
 |---|---|
 | Clóset (closet) | Garment grid, count, search and category filters |
-| Nueva prenda (new garment) | Photo in three versions (Original, Recorte, Mejorada), name, category and detected color |
+| Nueva prenda (new garment) | Single photo for now (Original, Recorte and Mejorada arrive with background removal and enhancement), name, category and detected color (ignoring the white background, editable) |
 | Detalle de prenda (garment detail) | Large photo, favorite, times worn, last worn, outfits it appears in and garments it goes with |
 | Combinar (combine) | Head, top, bottom and footwear rows changed with arrows; optional layer, random combination and save |
 | Outfits | Saved outfits, filtered by occasion: Trabajo (work), Casual, Noche (night) |
@@ -102,6 +102,14 @@ Screens -> Services -> Repositories -> SQLite and local files
 
 ### Photo flow
 
+**For now**, the uploaded photo is assumed to be a catalog photo: garment cut out on a white background.
+
+1. Take or pick the photo.
+2. Save it as the original.
+3. Show it as is.
+
+**From the technical test on:**
+
 1. Take the photo and save the original.
 2. Remove the background and save a transparent PNG.
 3. Show the cutout centered on white.
@@ -147,10 +155,6 @@ If Gemini is used, send only the cut out garment, never photos with people in th
 
 ## 10. Phased plan
 
-**Phase 0. Technical test**
-Remove the background from 10 real garments (black, white, lace, straps, footwear, cap) and enhance 5 to 10 with FLUX.
-*Done when:* at least 8 of 10 cutouts are usable without retouching and it has been decided whether AI enhancement stays.
-
 **Phase 1. Closet**
 Base project, database with migrations, adding garments, grid, filters and detail.
 *Done when:* a garment can be added without internet and is still there after restarting the app.
@@ -162,6 +166,10 @@ Combine screen, save, list and edit outfits.
 **Phase 3. Calendar and backup**
 Outfit per day, usage history, ZIP export and import.
 *Done when:* a backup is fully restored on a clean install.
+
+**Technical test (formerly phase 0)**
+Remove the background from 10 real garments (black, white, lace, straps, footwear, cap) and enhance 5 to 10 with FLUX. Integrate background removal and apply it to the photos already saved.
+*Done when:* at least 8 of 10 cutouts are usable without retouching and it has been decided whether AI enhancement stays.
 
 **Phase 4. AI enhancement**
 Cloudflare Worker and "Mejorar" button, with error and exhausted quota handling.

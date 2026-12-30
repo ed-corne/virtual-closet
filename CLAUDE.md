@@ -54,7 +54,7 @@ The brief is the source of truth for scope, rules and plan. Before building a sc
 
 ## Stack
 
-- React Native with Expo and TypeScript. **Expo Go does not work** because background removal uses native code: a *development build* is required.
+- React Native with Expo and TypeScript. **Expo Go does not work** because background removal uses native code: a *development build* is required once background removal is added.
 - SQLite on the phone (`expo-sqlite`), with migrations.
 - Images are files in the app storage; only the path goes into the database.
 - Background removal with ML Kit Subject Segmentation (on device, offline). `expo-segmentation` is a candidate not yet tested.
@@ -78,7 +78,9 @@ Screens -> Services -> Repositories -> SQLite and local files
 
 ## Photo flow
 
-Save the original → remove the background and save a transparent PNG → show it centered on white → optionally enhance → the user chooses the version. If the enhanced one is chosen, its background is removed too, so it can be used in outfits. The original is always kept.
+For now, assume the uploaded photo is already a catalog photo (garment cut out on white): save it as the original and show it as is, in a single version. Color is detected ignoring the white background and can be changed by hand.
+
+From the technical test on: save the original → remove the background and save a transparent PNG → show it centered on white → optionally enhance → the user chooses the version. If the enhanced one is chosen, its background is removed too, so it can be used in outfits. The original is always kept.
 
 ## Data and rules
 
@@ -106,10 +108,10 @@ Bottom navigation: Clóset, Combinar, Agregar (+), Outfits, Calendario.
 
 ## Order of work
 
-0. Technical test: remove the background from 10 real garments (at least 8 usable without retouching) and decide whether AI enhancement stays.
 1. Closet: base project, migrations, adding garments, grid, filters, detail.
 2. Combine and outfits.
 3. Calendar and ZIP backup (must restore completely on a clean install).
+- Technical test (formerly phase 0): remove the background from 10 real garments (at least 8 usable without retouching), decide whether AI enhancement stays, integrate background removal and apply it to the photos already saved.
 4. Worker and "Mejorar" button.
 5. Extras: Gemini Flash (send only the cut out garment, never photos with people), collage and web.
 
