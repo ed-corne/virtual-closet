@@ -1,0 +1,6 @@
+.env*
+node_modules/
+.expo/
+*.apk
+*.keystore
+.claude/settings.local.json
