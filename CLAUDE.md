@@ -40,7 +40,18 @@ Always follow React Native conventions:
 
 ## Project status
 
-There is no code yet: only the brief (`brief (2).md`) and the mockups (`design/*.png`). There are no build, lint or test commands. When the base project is created, add the real commands here, including how to run a single test.
+Phase 1 (Closet) is in progress. The app is an Expo SDK 58 project with routes in `src/app/`.
+
+```
+npm start                        # Expo dev server, open with Expo Go on the phone
+npm run lint
+npm run typecheck
+npm test
+npm test -- colorService         # one test file
+npm test -- -t "soft delete"     # tests by name
+```
+
+Install packages with `npx expo install <package>` so versions match the SDK. Expo APIs change between SDKs: check the types in `node_modules` or the versioned docs at https://docs.expo.dev/versions/v58.0.0/.
 
 The brief is the source of truth for scope, rules and plan. Before building a screen, open its mockup.
 
@@ -54,7 +65,7 @@ The brief is the source of truth for scope, rules and plan. Before building a sc
 
 ## Stack
 
-- React Native with Expo and TypeScript. **Expo Go does not work** because background removal uses native code: a *development build* is required once background removal is added.
+- React Native with Expo and TypeScript. Expo Go is enough for now. Once background removal is added it stops working, because that uses native code: a *development build* will be required.
 - SQLite on the phone (`expo-sqlite`), with migrations.
 - Images are files in the app storage; only the path goes into the database.
 - Background removal with ML Kit Subject Segmentation (on device, offline). `expo-segmentation` is a candidate not yet tested.

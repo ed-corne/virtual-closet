@@ -1,23 +1,40 @@
-# Plan: postpone background removal
+# Plan: Phase 1, Closet
 
 Status: approved.
 
-Until the technical test, assume the uploaded photo is already a catalog photo: garment cut out on a white background. The app saves it and shows it as is. The test moves to just before phase 4 and includes adding background removal.
+Done when a garment can be added without internet and is still there after restarting the app.
+Each step is checked with tests and lint, then committed and pushed.
 
-## `brief (2).md`
+## 1. Base project
+- Expo SDK 58, TypeScript, Expo Router. Generate in a temporary folder and move it to the root.
+- New: `package.json`, `app.json`, `tsconfig.json`, `eslint.config.js`, `jest.config.js`.
+- `.gitignore`, line 7 onward: add what the Expo template ignores.
+- `CLAUDE.md`, line 43: real run, lint and test commands, including a single test.
+- `CLAUDE.md`, line 57: use Expo Go until background removal is added.
 
-- Line 21: "Upload a catalog photo of a garment (already cut out, white background)." Background removal is noted as added before phase 4.
-- Line 45: a single version of the photo for now; the three versions arrive with background removal and enhancement. Color is still detected, ignoring the white background, and can be changed by hand.
-- Lines 103-110: split the photo flow into "for now" (pick or take a catalog photo, save it as the original, show it) and "from the technical test on" (current steps).
-- Lines 150-152: move phase 0 to just before phase 4 (line 166), renamed "Technical test (formerly phase 0)". Add "integrate background removal and apply it to the photos already saved". Phases 1 to 5 keep their numbers.
+## 2. Theme and reusable components
+- New: `src/theme/theme.ts` (colors, radii, Hanken Grotesk).
+- New in `src/components/`: `Button.tsx`, `IconButton.tsx`, `Chip.tsx`, `TextField.tsx`, `ScreenHeader.tsx`, `GarmentCard.tsx`.
+- New: `src/app/(tabs)/_layout.tsx`, bottom navigation; Combinar, Outfits and Calendario say "Próximamente".
 
-## `CLAUDE.md`
+## 3. Data
+- New: `src/database/migrations.ts`, tables `categories` and `garments`, six categories seeded.
+- New: `src/repositories/garmentRepository.ts`, `categoryRepository.ts`.
+- New: `src/services/garmentService.ts` (validation, soft delete), `imageStorageService.ts`.
+- New: `src/services/colorService.ts`, reads pixels with Skia, ignores white, names the color.
+- New: `src/types/Garment.ts`, `Category.ts`.
 
-- Line 57: note that the development build becomes mandatory when background removal is added.
-- Line 81: same split of the photo flow as in the brief.
-- Lines 109-113: move the technical test between phase 3 and phase 4.
+## 4. Screens
+- New: `src/screens/ClosetScreen.tsx`: grid, count, search, category filters.
+- New: `src/screens/GarmentFormScreen.tsx`: add and edit, camera or gallery, name, category, color, season.
+- New: `src/screens/GarmentDetailScreen.tsx`: photo, favorite, edit, delete.
+- New: route files in `src/app/` for those screens.
+- Usage stats, "Combina con" and "Crear outfit" wait for phases 2 and 3.
 
-## Commit
+## 5. Verification
+- Tests next to the color, garment service and repository code.
+- On the Android phone with Expo Go: add in airplane mode, restart, confirm it is still there.
 
-- Message: "Postpone background removal until before phase 4"
-- Push to `origin/main`.
+## Assumptions to confirm
+- Categories are fixed in this phase.
+- Season defaults to "Todo el año".
