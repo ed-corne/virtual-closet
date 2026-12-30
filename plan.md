@@ -1,6 +1,6 @@
 # Plan: Phase 1, Closet
 
-Status: approved.
+Status: implemented, pending the check on the Android phone.
 
 Done when a garment can be added without internet and is still there after restarting the app.
 Each step is checked with tests and lint, then committed and pushed.

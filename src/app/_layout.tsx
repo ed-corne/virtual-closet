@@ -5,7 +5,11 @@ import {
   useFonts,
 } from '@expo-google-fonts/hanken-grotesk';
 import { Stack } from 'expo-router';
+import { SQLiteProvider } from 'expo-sqlite';
 import { StatusBar } from 'expo-status-bar';
+
+import { ServicesProvider } from '../context/ServicesContext';
+import { DATABASE_NAME, migrateDatabase } from '../database/migrations';
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
@@ -19,9 +23,11 @@ export default function RootLayout() {
   }
 
   return (
-    <>
-      <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false }} />
-    </>
+    <SQLiteProvider databaseName={DATABASE_NAME} onInit={migrateDatabase}>
+      <ServicesProvider>
+        <StatusBar style="dark" />
+        <Stack screenOptions={{ headerShown: false }} />
+      </ServicesProvider>
+    </SQLiteProvider>
   );
 }

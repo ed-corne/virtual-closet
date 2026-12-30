@@ -1,5 +1,5 @@
-import { ComingSoonScreen } from '../../screens/ComingSoonScreen';
+import { GarmentFormScreen } from '../../screens/GarmentFormScreen';
 
 export default function NewGarmentRoute() {
-  return <ComingSoonScreen title="Nueva prenda" />;
+  return <GarmentFormScreen />;
 }
