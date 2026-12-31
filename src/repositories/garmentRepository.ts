@@ -1,7 +1,7 @@
 import type { Database, SqlValue } from '../database/Database';
 import type { Garment, PhotoVersion, Season } from '../types/Garment';
 
-interface GarmentRow {
+export interface GarmentRow {
   id: string;
   name: string;
   category_id: string;
@@ -17,7 +17,7 @@ interface GarmentRow {
   updated_at: string;
 }
 
-function toGarment(row: GarmentRow): Garment {
+export function toGarment(row: GarmentRow): Garment {
   return {
     id: row.id,
     name: row.name,

@@ -1,28 +1,15 @@
 /**
  * @jest-environment node
  */
-import type { Database, SqlValue } from '../database/Database';
 import { migrateDatabase } from '../database/migrations';
+import { createTestDatabase } from '../database/testDatabase';
 import { createCategoryRepository } from '../repositories/categoryRepository';
 import { createGarmentRepository } from '../repositories/garmentRepository';
 import type { GarmentDraft } from '../types/Garment';
 import { createGarmentService } from './garmentService';
 import type { ImageStorageService } from './imageStorageService';
 
-const { DatabaseSync } = jest.requireActual('node:sqlite');
-
 jest.mock('expo-file-system', () => ({}));
-
-/* Runs the real SQL on an in memory database */
-function createTestDatabase(): Database {
-  const sqlite = new DatabaseSync(':memory:');
-  return {
-    execAsync: async (source) => sqlite.exec(source),
-    runAsync: async (source, params: SqlValue[]) => sqlite.prepare(source).run(...params),
-    getAllAsync: async (source, params) => sqlite.prepare(source).all(...params),
-    getFirstAsync: async (source, params) => sqlite.prepare(source).get(...params) ?? null,
-  };
-}
 
 async function setup() {
   const database = createTestDatabase();

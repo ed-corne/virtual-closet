@@ -39,6 +39,22 @@ const MIGRATIONS = [
   );
   INSERT INTO categories (id, created_at, updated_at, name, sort_order) VALUES ${CATEGORY_SEED};
   `,
+  `
+  CREATE TABLE outfits (
+    ${BASE_COLUMNS},
+    name TEXT NOT NULL,
+    occasion TEXT NOT NULL
+  );
+  CREATE TABLE outfit_garments (
+    ${BASE_COLUMNS},
+    outfit_id TEXT NOT NULL REFERENCES outfits (id),
+    garment_id TEXT NOT NULL REFERENCES garments (id),
+    layer INTEGER NOT NULL,
+    pos_x REAL NOT NULL DEFAULT 0,
+    pos_y REAL NOT NULL DEFAULT 0,
+    scale REAL NOT NULL DEFAULT 1
+  );
+  `,
 ];
 
 /* Applies the pending migrations, each one in its own transaction */
