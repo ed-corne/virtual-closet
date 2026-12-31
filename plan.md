@@ -1,6 +1,6 @@
 # Plan: Phase 2, Outfits
 
-Status: approved.
+Status: implemented, pending the check on the Android phone.
 
 Done when an outfit is built and saved, with or without head and layer.
 Phase 1 is still pending the check on the Android phone.
