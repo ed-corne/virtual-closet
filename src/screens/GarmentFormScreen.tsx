@@ -1,13 +1,13 @@
-import { router } from 'expo-router';
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '../components/Button';
 import { ChipSelector } from '../components/ChipSelector';
-import { IconButton } from '../components/IconButton';
+import { Field } from '../components/Field';
 import { PhotoFrame } from '../components/PhotoFrame';
 import { TextField } from '../components/TextField';
+import { TopBar } from '../components/TopBar';
 import { SEASON_LABELS } from '../constants/seasons';
 import { useServices } from '../context/ServicesContext';
 import { useFocusData } from '../hooks/useFocusData';
@@ -20,15 +20,6 @@ const SEASON_OPTIONS = Object.entries(SEASON_LABELS).map(([value, label]) => ({ 
 
 const COLOR_OPTIONS = COLOR_PALETTE.map((color) => ({ value: color.name, label: color.name, swatchColor: color.hex }));
 
-function Field({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <View style={styles.field}>
-      <Text style={styles.label}>{label}</Text>
-      {children}
-    </View>
-  );
-}
-
 export function GarmentFormScreen({ garmentId }: { garmentId?: string }) {
   const { listCategories } = useServices();
   const { data: categories = [] } = useFocusData(listCategories);
@@ -37,13 +28,7 @@ export function GarmentFormScreen({ garmentId }: { garmentId?: string }) {
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <IconButton icon="x" accessibilityLabel="Cerrar" onPress={() => router.back()} />
-        <Text accessibilityRole="header" style={styles.title}>
-          {garmentId ? 'Editar prenda' : 'Nueva prenda'}
-        </Text>
-        <View style={styles.headerSpacer} />
-      </View>
+      <TopBar title={garmentId ? 'Editar prenda' : 'Nueva prenda'} />
 
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <PhotoFrame uri={draft.photoUri} />
@@ -107,14 +92,9 @@ export function GarmentFormScreen({ garmentId }: { garmentId?: string }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.background },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: SPACING.xl },
-  headerSpacer: { width: MIN_TOUCH_SIZE + 4 },
-  title: { fontFamily: FONTS.semiBold, fontSize: 18, color: COLORS.text },
   content: { paddingHorizontal: SPACING.xl, paddingBottom: SPACING.xl, gap: SPACING.lg },
   photoActions: { flexDirection: 'row', gap: SPACING.sm },
   photoAction: { flex: 1 },
-  field: { gap: SPACING.sm },
-  label: { fontFamily: FONTS.regular, fontSize: 13, color: COLORS.textSecondary },
   colorRow: {
     flexDirection: 'row',
     alignItems: 'center',

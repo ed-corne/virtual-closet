@@ -4,7 +4,15 @@ import { Pressable, StyleSheet } from 'react-native';
 
 import { COLORS, MIN_TOUCH_SIZE, RADII } from '../theme/theme';
 
-export type IconName = 'search' | 'x' | 'back' | 'heart' | 'heart-filled';
+export type IconName = 'search' | 'x' | 'back' | 'forward' | 'shuffle' | 'heart' | 'heart-filled';
+
+const FEATHER_NAMES = {
+  search: 'search',
+  x: 'x',
+  back: 'chevron-left',
+  forward: 'chevron-right',
+  shuffle: 'shuffle',
+} as const;
 
 interface IconButtonProps {
   icon: IconName;
@@ -27,7 +35,7 @@ export function IconButton({ icon, accessibilityLabel, onPress }: IconButtonProp
           color={icon === 'heart' ? COLORS.text : COLORS.accent}
         />
       ) : (
-        <Feather name={icon === 'back' ? 'chevron-left' : icon} size={22} color={COLORS.text} />
+        <Feather name={FEATHER_NAMES[icon]} size={22} color={COLORS.text} />
       )}
     </Pressable>
   );

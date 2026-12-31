@@ -1,5 +1,5 @@
-import { ComingSoonScreen } from '../../screens/ComingSoonScreen';
+import { CombineScreen } from '../../screens/CombineScreen';
 
 export default function CombineRoute() {
-  return <ComingSoonScreen title="Combinar" />;
+  return <CombineScreen />;
 }
