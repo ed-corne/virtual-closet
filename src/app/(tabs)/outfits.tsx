@@ -1,5 +1,3 @@
-import { ComingSoonScreen } from '../../screens/ComingSoonScreen';
+import { OutfitsScreen } from '../../screens/OutfitsScreen';
 
-export default function OutfitsRoute() {
-  return <ComingSoonScreen title="Outfits" />;
-}
+export default OutfitsScreen;
