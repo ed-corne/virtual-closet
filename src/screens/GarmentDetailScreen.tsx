@@ -12,14 +12,17 @@ import { useServices } from '../context/ServicesContext';
 import { useFocusData } from '../hooks/useFocusData';
 import { COLORS, FONTS, RADII, SPACING } from '../theme/theme';
 import { confirmDelete } from '../utils/confirmDelete';
+import { formatShortDate } from '../utils/dates';
 
 export function GarmentDetailScreen({ garmentId }: { garmentId: string }) {
-  const { garmentService, outfitService, listCategories } = useServices();
+  const { garmentService, outfitService, calendarService, listCategories } = useServices();
   const loadGarment = useCallback(() => garmentService.findById(garmentId), [garmentId, garmentService]);
   const { data: garment, reload } = useFocusData(loadGarment);
   const { data: categories = [] } = useFocusData(listCategories);
   const loadRelated = useCallback(() => outfitService.relatedTo(garmentId), [garmentId, outfitService]);
   const { data: related } = useFocusData(loadRelated);
+  const loadUsage = useCallback(() => calendarService.usageOf(garmentId), [garmentId, calendarService]);
+  const { data: usage } = useFocusData(loadUsage);
 
   if (!garment) return null;
 
@@ -58,9 +61,17 @@ export function GarmentDetailScreen({ garmentId }: { garmentId: string }) {
           <Text style={styles.description}>{description}</Text>
         </View>
 
-        <View>
-          <Text style={styles.statValue}>{related?.outfits.length ?? 0}</Text>
-          <Text style={styles.description}>En outfits</Text>
+        <View style={styles.stats}>
+          {[
+            { label: 'Veces usada', value: usage?.timesWorn ?? 0 },
+            { label: 'Último uso', value: usage?.lastWorn ? formatShortDate(usage.lastWorn) : 'Nunca' },
+            { label: 'En outfits', value: related?.outfits.length ?? 0 },
+          ].map((stat) => (
+            <View key={stat.label} style={styles.stat}>
+              <Text style={styles.statValue}>{stat.value}</Text>
+              <Text style={styles.description}>{stat.label}</Text>
+            </View>
+          ))}
         </View>
 
         {related && related.companions.length > 0 ? (
@@ -115,6 +126,8 @@ const styles = StyleSheet.create({
   actions: { padding: SPACING.xl, gap: SPACING.sm },
   secondaryActions: { flexDirection: 'row', gap: SPACING.sm },
   secondaryAction: { flex: 1 },
+  stats: { flexDirection: 'row', gap: SPACING.md },
+  stat: { flex: 1 },
   statValue: { fontFamily: FONTS.semiBold, fontSize: 18, color: COLORS.text },
   section: { gap: SPACING.md },
   sectionTitle: { fontFamily: FONTS.semiBold, fontSize: 15, color: COLORS.text },

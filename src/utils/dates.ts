@@ -33,7 +33,7 @@ export function formatDayTitle(dateKey: string, todayKey: string): string {
   return dateKey === todayKey ? `Hoy, ${label}` : label.charAt(0).toUpperCase() + label.slice(1);
 }
 
-export function formatLongDate(dateKey: string): string {
+export function formatShortDate(dateKey: string): string {
   const date = fromDateKey(dateKey);
-  return `${date.getDate()} de ${MONTH_NAMES[date.getMonth()].toLowerCase()} de ${date.getFullYear()}`;
+  return `${date.getDate()} ${MONTH_NAMES[date.getMonth()].slice(0, 3).toLowerCase()}`;
 }

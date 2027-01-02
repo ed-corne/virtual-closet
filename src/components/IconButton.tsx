@@ -4,13 +4,15 @@ import { Pressable, StyleSheet } from 'react-native';
 
 import { COLORS, MIN_TOUCH_SIZE, RADII } from '../theme/theme';
 
-export type IconName = 'search' | 'x' | 'back' | 'forward' | 'shuffle' | 'heart' | 'heart-filled';
+export type IconName = 'search' | 'x' | 'back' | 'previous' | 'forward' | 'archive' | 'shuffle' | 'heart' | 'heart-filled';
 
 const FEATHER_NAMES = {
   search: 'search',
   x: 'x',
   back: 'chevron-left',
+  previous: 'chevron-left',
   forward: 'chevron-right',
+  archive: 'archive',
   shuffle: 'shuffle',
 } as const;
 

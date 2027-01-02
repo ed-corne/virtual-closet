@@ -1,5 +1,5 @@
-import { ComingSoonScreen } from '../../screens/ComingSoonScreen';
+import { CalendarScreen } from '../../screens/CalendarScreen';
 
 export default function CalendarRoute() {
-  return <ComingSoonScreen title="Calendario" />;
+  return <CalendarScreen />;
 }
