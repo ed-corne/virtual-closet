@@ -1,9 +1,0 @@
-expo.modules.backgroundremover.background-remover-pngs-0 D:\Documents\Programacion\ClaudeCodeProyects\virtualCloset\modules\background-remover\android\build\generated\res\pngs\debug
-expo.modules.backgroundremover.background-remover-updated_navigation_xml-1 D:\Documents\Programacion\ClaudeCodeProyects\virtualCloset\modules\background-remover\android\build\generated\updated_navigation_xml\debug
-expo.modules.backgroundremover.background-remover-mergeDebugResources-2 D:\Documents\Programacion\ClaudeCodeProyects\virtualCloset\modules\background-remover\android\build\intermediates\incremental\debug\mergeDebugResources\merged.dir
-expo.modules.backgroundremover.background-remover-mergeDebugResources-3 D:\Documents\Programacion\ClaudeCodeProyects\virtualCloset\modules\background-remover\android\build\intermediates\incremental\debug\mergeDebugResources\stripped.dir
-expo.modules.backgroundremover.background-remover-debug-4 D:\Documents\Programacion\ClaudeCodeProyects\virtualCloset\modules\background-remover\android\build\intermediates\merged_res\debug\mergeDebugResources
-expo.modules.backgroundremover.background-remover-debug-5 D:\Documents\Programacion\ClaudeCodeProyects\virtualCloset\modules\background-remover\android\build\intermediates\packaged_res\debug\packageDebugResources
-expo.modules.backgroundremover.background-remover-debug-6 D:\Documents\Programacion\ClaudeCodeProyects\virtualCloset\modules\background-remover\android\src\debug\res
-expo.modules.backgroundremover.background-remover-main-7 D:\Documents\Programacion\ClaudeCodeProyects\virtualCloset\modules\background-remover\android\src\main\res
-gradleHome-0 C:\Users\Edwin\.gradle
