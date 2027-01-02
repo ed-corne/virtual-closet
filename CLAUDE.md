@@ -40,7 +40,7 @@ Always follow React Native conventions:
 
 ## Project status
 
-Phases 1 (Closet) and 2 (Outfits) are implemented and pending the check on the phone. The app is an Expo SDK 58 project with routes in `src/app/`.
+Phases 1 (Closet) and 2 (Outfits) are done and checked on the phone. Phase 3 (Calendar and backup) is in progress. The app is an Expo SDK 58 project with routes in `src/app/`.
 
 ```
 npm start                        # Expo dev server, open with Expo Go on the phone

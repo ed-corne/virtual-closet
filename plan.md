@@ -1,49 +1,37 @@
-# Plan: Phase 2, Outfits
+# Plan: Fase 3, Calendario y respaldo
 
-Status: implemented, pending the check on the Android phone.
+Terminada cuando un respaldo ZIP se restaura completo en una instalación limpia. Al aprobarlo, lo copio a `plan.md`.
 
-Done when an outfit is built and saved, with or without head and layer.
-Phase 1 is still pending the check on the Android phone.
+## 0. Cierre de fases 1 y 2
+- `CLAUDE.md:43`: marcar ambas como probadas en el teléfono. `plan.md:1-50`: reemplazar con este plan.
 
-## 1. Data
+## 1. Datos del calendario
+- `src/database/migrations.ts:57`: tercera migración, tabla `calendar`, con un solo outfit activo por fecha.
+- Nuevos: `src/repositories/calendarRepository.ts`, `src/services/calendarService.ts` y su prueba (asignar, cambiar, quitar, veces usada, último uso).
+- `src/repositories/outfitRepository.ts:63-66`: poder leer un outfit borrado, para el historial.
+- `src/context/ServicesContext.tsx:12-34`: agregar `calendarService`.
 
-- `src/database/migrations.ts`, line 41: add a second migration with tables `outfits` and `outfit_garments`.
-- New: `src/types/Outfit.ts`.
-- New: `src/repositories/outfitRepository.ts`, including deleted garments that an outfit still uses.
-- New: `src/services/outfitService.ts` (validation, create, edit, soft delete, garments that go together) and its test.
-- New: `src/utils/outfitSlots.ts` (previous, next and random garment per row) and its test.
-- `src/context/ServicesContext.tsx`, lines 10-28: add `outfitService`.
+## 2. Pantalla Calendario (según el mockup 6)
+- Nuevos: `src/utils/monthGrid.ts` y su prueba, `src/components/MonthCalendar.tsx`, `src/screens/CalendarScreen.tsx` (mes con miniaturas y tarjeta del día).
+- `src/app/(tabs)/calendar.tsx:1-5`: usar `CalendarScreen`; borrar `ComingSoonScreen`, que queda sin uso.
+- Nuevos: `src/app/day/[date].tsx` y `src/screens/DayOutfitScreen.tsx`: elegir o quitar el outfit, reutilizando `OutfitCard` y los filtros de ocasión.
+- `src/screens/GarmentDetailScreen.tsx:61-64`: "Veces usada" y "Último uso".
 
-## 2. Combine
+## 3. Respaldo ZIP
+- Instalar `fflate`, `expo-sharing` y `expo-document-picker` (compatibles con Expo Go).
+- Nuevos: `src/repositories/backupRepository.ts`, `src/services/backupService.ts` y su prueba de ida y vuelta.
+- El ZIP lleva todas las filas (también las borradas), las fotos y la versión del esquema.
+- Importar valida el archivo antes de tocar nada y luego reemplaza todos los datos, con confirmación.
+- Nuevos: `src/app/backup.tsx` y `src/screens/BackupScreen.tsx` (Exportar e Importar).
+- `src/screens/ClosetScreen.tsx:43-49`: botón para abrir Respaldo. `src/components/IconButton.tsx:7-15`: su icono y flechas de mes.
 
-- New: `src/components/SlotRow.tsx`, one garment with arrows.
-- `src/components/IconButton.tsx`, lines 7 and 30: add forward and shuffle icons.
-- New: `src/screens/CombineScreen.tsx`: rows Cabeza, Arriba, Abajo and Calzado, optional layer, random, save.
-- New: `src/screens/OutfitSaveScreen.tsx`: name and occasion, reusing `TextField`, `ChipSelector` and `Button`.
-- `src/app/(tabs)/combine.tsx`, lines 1-4: use `CombineScreen`.
-- New: `src/app/outfit/save.tsx`.
+## 4. Cierre
+- Lint, typecheck y pruebas; commit y push por sección.
+- Prueba en el teléfono: exportar, borrar los datos de la app, importar y comparar.
 
-## 3. Outfits
-
-- New: `src/components/OutfitCard.tsx`.
-- New: `src/screens/OutfitsScreen.tsx`: count, filters Todos, Trabajo, Casual and Noche.
-- New: `src/screens/OutfitDetailScreen.tsx`: view, edit and delete.
-- `src/app/(tabs)/outfits.tsx`, lines 1-4: use `OutfitsScreen`.
-- New: `src/app/outfit/[id].tsx`.
-
-## 4. Garment detail
-
-- `src/screens/GarmentDetailScreen.tsx`, after line 64: "En outfits" count and "Combina con" (garments that share an outfit).
-- Same file, line 68: button "Crear outfit con esta prenda".
-
-## 5. Close
-
-- `CLAUDE.md`, line 43: update the project status.
-- Run lint, typecheck and tests, then commit and push after each section.
-
-## Assumptions to confirm
-
-- Garments are shown in separate rows, as in the mockup.
-- Accessories have no row in Combine for now.
-- Occasions are fixed: Trabajo, Casual, Noche.
-- A row without garments stays empty; an outfit needs at least one garment.
+## Supuestos (comenta lo que quieras cambiar)
+- Se cambia de mes con flechas (el mockup no las muestra).
+- "Usada" cuenta solo días anteriores a hoy. Se puede asignar outfit a días pasados.
+- Al borrar un outfit, el historial pasado se conserva y los días de hoy en adelante quedan libres.
+- Editar un outfit también cambia lo que muestran sus días pasados.
+- Respaldo se abre desde Clóset, porque no hay mockup para él.
