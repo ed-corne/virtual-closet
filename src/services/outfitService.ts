@@ -9,6 +9,7 @@ interface OutfitServiceDependencies {
   garmentRepository: GarmentRepository;
   generateId: () => string;
   now: () => string;
+  today: () => string;
 }
 
 function validate({ name, occasion, garmentIds }: OutfitDraft) {
@@ -21,7 +22,7 @@ function validate({ name, occasion, garmentIds }: OutfitDraft) {
   return { name: trimmedName, occasion, garmentIds };
 }
 
-export function createOutfitService({ repository, garmentRepository, generateId, now }: OutfitServiceDependencies) {
+export function createOutfitService({ repository, garmentRepository, generateId, now, today }: OutfitServiceDependencies) {
   return {
     list: () => repository.list(),
     findById: (id: string) => repository.findById(id),
@@ -39,7 +40,7 @@ export function createOutfitService({ repository, garmentRepository, generateId,
       await repository.update({ ...validate(draft), id, createdAt: current.createdAt, updatedAt: now() });
     },
 
-    remove: (id: string) => repository.softDelete(id, now()),
+    remove: (id: string) => repository.softDelete(id, now(), today()),
 
     /* Outfits that use the garment and the active garments worn with it */
     async relatedTo(garmentId: string): Promise<{ outfits: Outfit[]; companions: Garment[] }> {

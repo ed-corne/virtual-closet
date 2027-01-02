@@ -6,29 +6,11 @@ import { migrateDatabase } from '../database/migrations';
 import { createTestDatabase } from '../database/testDatabase';
 import { createGarmentRepository } from '../repositories/garmentRepository';
 import { createOutfitRepository } from '../repositories/outfitRepository';
+import { buildGarment, TIMESTAMP } from '../test/buildGarment';
 import type { Garment } from '../types/Garment';
 import { createOutfitService } from './outfitService';
 
 jest.mock('expo-file-system', () => ({}));
-
-const TIMESTAMP = '2026-12-30T12:00:00.000Z';
-
-function buildGarment(id: string, categoryId: string): Garment {
-  return {
-    id,
-    name: id,
-    categoryId,
-    color: { name: 'Negro', hex: '#1C1C1E' },
-    season: 'all',
-    isFavorite: false,
-    originalPhoto: `garments/${id}.jpg`,
-    cutoutPhoto: null,
-    enhancedPhoto: null,
-    activeVersion: 'original',
-    createdAt: TIMESTAMP,
-    updatedAt: TIMESTAMP,
-  };
-}
 
 async function setup() {
   const database = createTestDatabase();
@@ -46,6 +28,7 @@ async function setup() {
     garmentRepository,
     generateId,
     now: () => TIMESTAMP,
+    today: () => '2026-12-30',
   });
   const draft = { name: ' Lunes ', occasion: 'work' as const, garmentIds: ['shirt', 'jeans'] };
   return { service, garmentRepository, draft };

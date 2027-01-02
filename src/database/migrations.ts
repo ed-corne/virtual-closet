@@ -55,7 +55,17 @@ const MIGRATIONS = [
     scale REAL NOT NULL DEFAULT 1
   );
   `,
+  `
+  CREATE TABLE calendar (
+    ${BASE_COLUMNS},
+    date TEXT NOT NULL,
+    outfit_id TEXT NOT NULL REFERENCES outfits (id)
+  );
+  CREATE UNIQUE INDEX calendar_active_date ON calendar (date) WHERE enabled = 1;
+  `,
 ];
+
+export const SCHEMA_VERSION = MIGRATIONS.length;
 
 /* Applies the pending migrations, each one in its own transaction */
 export async function migrateDatabase(database: Database): Promise<void> {

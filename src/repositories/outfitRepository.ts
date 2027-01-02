@@ -1,4 +1,5 @@
 import type { Database } from '../database/Database';
+import { inTransaction } from '../database/inTransaction';
 import type { Occasion, Outfit, OutfitRecord } from '../types/Outfit';
 import { toGarment, type GarmentRow } from './garmentRepository';
 
@@ -40,17 +41,6 @@ export function createOutfitRepository(database: Database, generateId: () => str
     }
   }
 
-  async function inTransaction(task: () => Promise<void>): Promise<void> {
-    await database.execAsync('BEGIN');
-    try {
-      await task();
-      await database.execAsync('COMMIT');
-    } catch (error) {
-      await database.execAsync('ROLLBACK');
-      throw error;
-    }
-  }
-
   return {
     async list(): Promise<Outfit[]> {
       const rows = await database.getAllAsync<OutfitRow>(
@@ -60,13 +50,16 @@ export function createOutfitRepository(database: Database, generateId: () => str
       return Promise.all(rows.map(toOutfit));
     },
 
-    async findById(id: string): Promise<Outfit | null> {
-      const row = await database.getFirstAsync<OutfitRow>('SELECT * FROM outfits WHERE id = ? AND enabled = 1', [id]);
+    async findById(id: string, { includeDeleted = false } = {}): Promise<Outfit | null> {
+      const row = await database.getFirstAsync<OutfitRow>(
+        'SELECT * FROM outfits WHERE id = ? AND (enabled = 1 OR ? = 1)',
+        [id, includeDeleted ? 1 : 0],
+      );
       return row ? toOutfit(row) : null;
     },
 
     insert(outfit: OutfitRecord): Promise<void> {
-      return inTransaction(async () => {
+      return inTransaction(database, async () => {
         await database.runAsync(
           'INSERT INTO outfits (id, created_at, updated_at, name, occasion) VALUES (?, ?, ?, ?, ?)',
           [outfit.id, outfit.createdAt, outfit.updatedAt, outfit.name, outfit.occasion],
@@ -76,7 +69,7 @@ export function createOutfitRepository(database: Database, generateId: () => str
     },
 
     update(outfit: OutfitRecord): Promise<void> {
-      return inTransaction(async () => {
+      return inTransaction(database, async () => {
         await database.runAsync('UPDATE outfits SET name = ?, occasion = ?, updated_at = ? WHERE id = ?', [
           outfit.name,
           outfit.occasion,
@@ -91,8 +84,15 @@ export function createOutfitRepository(database: Database, generateId: () => str
       });
     },
 
-    async softDelete(id: string, updatedAt: string): Promise<void> {
-      await database.runAsync('UPDATE outfits SET enabled = 0, updated_at = ? WHERE id = ?', [updatedAt, id]);
+    /* Days from the given date onwards are freed, earlier ones remain as history */
+    softDelete(id: string, updatedAt: string, fromDate: string): Promise<void> {
+      return inTransaction(database, async () => {
+        await database.runAsync('UPDATE outfits SET enabled = 0, updated_at = ? WHERE id = ?', [updatedAt, id]);
+        await database.runAsync(
+          'UPDATE calendar SET enabled = 0, updated_at = ? WHERE outfit_id = ? AND date >= ? AND enabled = 1',
+          [updatedAt, id, fromDate],
+        );
+      });
     },
   };
 }

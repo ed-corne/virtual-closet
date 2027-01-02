@@ -2,14 +2,18 @@ import { randomUUID } from 'expo-crypto';
 import { useSQLiteContext } from 'expo-sqlite';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 
+import { createCalendarRepository } from '../repositories/calendarRepository';
 import { createCategoryRepository } from '../repositories/categoryRepository';
 import { createGarmentRepository } from '../repositories/garmentRepository';
 import { createOutfitRepository } from '../repositories/outfitRepository';
+import { createCalendarService, type CalendarService } from '../services/calendarService';
 import { createGarmentService, type GarmentService } from '../services/garmentService';
 import { imageStorageService } from '../services/imageStorageService';
 import { createOutfitService, type OutfitService } from '../services/outfitService';
+import { toDateKey } from '../utils/dates';
 
 interface Services {
+  calendarService: CalendarService;
   garmentService: GarmentService;
   outfitService: OutfitService;
   listCategories: ReturnType<typeof createCategoryRepository>['list'];
@@ -21,13 +25,23 @@ export function ServicesProvider({ children }: { children: ReactNode }) {
   const database = useSQLiteContext();
   const services = useMemo<Services>(() => {
     const garmentRepository = createGarmentRepository(database);
-    const shared = { generateId: randomUUID, now: () => new Date().toISOString() };
+    const outfitRepository = createOutfitRepository(database, randomUUID);
+    const shared = {
+      generateId: randomUUID,
+      now: () => new Date().toISOString(),
+      today: () => toDateKey(new Date()),
+    };
     return {
       garmentService: createGarmentService({ ...shared, repository: garmentRepository, imageStorage: imageStorageService }),
       outfitService: createOutfitService({
         ...shared,
-        repository: createOutfitRepository(database, randomUUID),
+        repository: outfitRepository,
         garmentRepository,
+      }),
+      calendarService: createCalendarService({
+        ...shared,
+        repository: createCalendarRepository(database, randomUUID),
+        outfitRepository,
       }),
       listCategories: createCategoryRepository(database).list,
     };
