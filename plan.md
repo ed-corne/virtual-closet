@@ -1,6 +1,8 @@
 # Plan: Fase 3, Calendario y respaldo
 
-Terminada cuando un respaldo ZIP se restaura completo en una instalación limpia. Al aprobarlo, lo copio a `plan.md`.
+Status: implemented, pending the check on the Android phone.
+
+Terminada cuando un respaldo ZIP se restaura completo en una instalación limpia.
 
 ## 0. Cierre de fases 1 y 2
 - `CLAUDE.md:43`: marcar ambas como probadas en el teléfono. `plan.md:1-50`: reemplazar con este plan.
