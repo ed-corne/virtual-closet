@@ -42,6 +42,10 @@ Terminada cuando al menos 8 de 10 recortes sirven sin retoque y se decidió si l
 - Lint, typecheck y pruebas; commit y push por sección.
 - `CLAUDE.md`, sección de comandos: cómo compilar el development build.
 
+## Notas de compilación
+- `plugins/withShortCxxPaths.js`: evita el límite de 260 caracteres de Windows (intermedios en `D:\cxx\closet`).
+- `react-native-worklets` y `react-native-reanimated` fijados a las versiones del SDK 58.
+
 ## Antes de empezar
 - La app nueva empieza vacía: exporta el respaldo en Expo Go e impórtalo en ella.
 - Activa la depuración USB en el teléfono y ten a mano las 10 prendas.

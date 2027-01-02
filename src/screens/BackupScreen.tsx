@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -55,6 +56,7 @@ export function BackupScreen() {
         </Text>
         <Button label="Exportar" onPress={exportBackup} disabled={isBusy} />
         <Button label="Importar" variant="secondary" onPress={confirmImport} disabled={isBusy} />
+        <Button label="Prueba de recorte" variant="secondary" onPress={() => router.push('/cutout-test')} />
         {isBusy ? <Text style={styles.message}>Procesando...</Text> : null}
       </View>
     </SafeAreaView>
