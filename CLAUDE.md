@@ -40,7 +40,7 @@ Always follow React Native conventions:
 
 ## Project status
 
-Phases 1 (Closet) and 2 (Outfits) are done and checked on the phone. Phase 3 (Calendar and backup) is implemented and pending the check on the phone. The app is an Expo SDK 58 project with routes in `src/app/`.
+Phases 1 (Closet) and 2 (Outfits) are done and checked on the phone. Phase 3 (Calendar and backup) is done and checked on the phone. The background removal technical test is in progress. The app is an Expo SDK 58 project with routes in `src/app/`.
 
 ```
 npm start                        # Expo dev server, open with Expo Go on the phone
@@ -68,7 +68,7 @@ The brief is the source of truth for scope, rules and plan. Before building a sc
 - React Native with Expo and TypeScript. Expo Go is enough for now. Once background removal is added it stops working, because that uses native code: a *development build* will be required.
 - SQLite on the phone (`expo-sqlite`), with migrations.
 - Images are files in the app storage; only the path goes into the database.
-- Background removal with ML Kit Subject Segmentation (on device, offline). `expo-segmentation` is a candidate not yet tested.
+- Background removal with ML Kit Subject Segmentation (on device, offline) through our own Expo module in `modules/background-remover/`.
 - Optional photo enhancement: a Cloudflare Worker that calls FLUX.2 klein 4B on Workers AI.
 
 ## Architecture
