@@ -6,7 +6,7 @@ export class ValidationError extends Error {}
 
 interface GarmentServiceDependencies {
   repository: GarmentRepository;
-  imageStorage: ImageStorageService;
+  imageStorage: Pick<ImageStorageService, 'save' | 'resolve' | 'remove'>;
   generateId: () => string;
   now: () => string;
 }

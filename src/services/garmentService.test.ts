@@ -15,7 +15,7 @@ async function setup() {
   const database = createTestDatabase();
   await migrateDatabase(database);
 
-  const imageStorage: ImageStorageService = {
+  const imageStorage: Pick<ImageStorageService, 'save' | 'resolve' | 'remove'> = {
     save: jest.fn(async (_uri: string, photoId: string) => `garments/${photoId}.jpg`),
     resolve: (path) => `file:///documents/${path}`,
     remove: jest.fn(),

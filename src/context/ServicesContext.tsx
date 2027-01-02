@@ -2,10 +2,12 @@ import { randomUUID } from 'expo-crypto';
 import { useSQLiteContext } from 'expo-sqlite';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 
+import { createBackupRepository } from '../repositories/backupRepository';
 import { createCalendarRepository } from '../repositories/calendarRepository';
 import { createCategoryRepository } from '../repositories/categoryRepository';
 import { createGarmentRepository } from '../repositories/garmentRepository';
 import { createOutfitRepository } from '../repositories/outfitRepository';
+import { createBackupService, type BackupService } from '../services/backupService';
 import { createCalendarService, type CalendarService } from '../services/calendarService';
 import { createGarmentService, type GarmentService } from '../services/garmentService';
 import { imageStorageService } from '../services/imageStorageService';
@@ -13,6 +15,7 @@ import { createOutfitService, type OutfitService } from '../services/outfitServi
 import { toDateKey } from '../utils/dates';
 
 interface Services {
+  backupService: BackupService;
   calendarService: CalendarService;
   garmentService: GarmentService;
   outfitService: OutfitService;
@@ -37,6 +40,10 @@ export function ServicesProvider({ children }: { children: ReactNode }) {
         ...shared,
         repository: outfitRepository,
         garmentRepository,
+      }),
+      backupService: createBackupService({
+        repository: createBackupRepository(database),
+        imageStorage: imageStorageService,
       }),
       calendarService: createCalendarService({
         ...shared,

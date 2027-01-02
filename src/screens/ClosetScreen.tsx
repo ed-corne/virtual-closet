@@ -41,11 +41,14 @@ export function ClosetScreen() {
           title="Clóset"
           subtitle={garments.length === 1 ? '1 prenda' : `${garments.length} prendas`}
           action={
-            <IconButton
-              icon={search === null ? 'search' : 'x'}
-              accessibilityLabel={search === null ? 'Buscar' : 'Cerrar búsqueda'}
-              onPress={toggleSearch}
-            />
+            <View style={styles.actions}>
+              <IconButton icon="archive" accessibilityLabel="Respaldo" onPress={() => router.push('/backup')} />
+              <IconButton
+                icon={search === null ? 'search' : 'x'}
+                accessibilityLabel={search === null ? 'Buscar' : 'Cerrar búsqueda'}
+                onPress={toggleSearch}
+              />
+            </View>
           }
         />
         {search !== null ? (
@@ -80,6 +83,7 @@ export function ClosetScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.background },
   header: { padding: SPACING.xl, gap: SPACING.lg },
+  actions: { flexDirection: 'row', gap: SPACING.sm },
   grid: { paddingHorizontal: SPACING.xl, paddingBottom: SPACING.xl, gap: SPACING.xl },
   row: { justifyContent: 'space-between' },
   empty: { fontFamily: FONTS.regular, fontSize: 15, color: COLORS.textSecondary, textAlign: 'center' },

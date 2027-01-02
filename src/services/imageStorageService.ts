@@ -13,6 +13,21 @@ export const imageStorageService = {
     return relativePath;
   },
 
+  exists(relativePath: string): boolean {
+    return new File(Paths.document, relativePath).exists;
+  },
+
+  read(relativePath: string): Promise<Uint8Array> {
+    return new File(Paths.document, relativePath).bytes();
+  },
+
+  async write(relativePath: string, bytes: Uint8Array): Promise<void> {
+    new Directory(Paths.document, PHOTO_FOLDER).create({ idempotent: true, intermediates: true });
+    const file = new File(Paths.document, relativePath);
+    file.create({ overwrite: true });
+    await file.write(bytes);
+  },
+
   resolve(relativePath: string): string {
     return new File(Paths.document, relativePath).uri;
   },
